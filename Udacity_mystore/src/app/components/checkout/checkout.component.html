@@ -1,0 +1,38 @@
+<section class="checkout">
+  <h1 class="checkout__title">Shipping details</h1>
+
+  <form [formGroup]="form" (ngSubmit)="submit()" class="checkout__form" novalidate>
+    <label class="checkout__field">
+      <span>Full name</span>
+      <input type="text" formControlName="name" />
+      <small *ngIf="form.get('name')?.touched && form.get('name')?.invalid">
+        Please enter your name.
+      </small>
+    </label>
+
+    <label class="checkout__field">
+      <span>Address</span>
+      <input type="text" formControlName="address" />
+      <small *ngIf="form.get('address')?.touched && form.get('address')?.invalid">
+        Please provide a valid address.
+      </small>
+    </label>
+
+    <label class="checkout__field">
+      <span>City</span>
+      <input type="text" formControlName="city" />
+      <small *ngIf="form.get('city')?.touched && form.get('city')?.invalid">
+        City is required.
+      </small>
+    </label>
+
+    <label class="checkout__field">
+      <span>Notes (optional)</span>
+      <textarea rows="3" formControlName="shippingNotes"></textarea>
+    </label>
+
+    <button type="submit" class="checkout__submit">
+      Confirm order
+    </button>
+  </form>
+</section>

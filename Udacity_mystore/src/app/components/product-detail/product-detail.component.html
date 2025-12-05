@@ -1,0 +1,35 @@
+<section class="detail">
+  <p *ngIf="isLoading" class="detail__hint">Loading product...</p>
+  <p *ngIf="!isLoading && errorMessage" class="detail__error">{{ errorMessage }}</p>
+
+  <article *ngIf="!isLoading && product" class="detail__card">
+    <div class="detail__image-wrapper">
+      <img
+        class="detail__image"
+        [src]="product.image"
+        [alt]="product.name" />
+    </div>
+
+    <div class="detail__body">
+      <h1 class="detail__title">{{ product.name }}</h1>
+      <p class="detail__description">{{ product.description }}</p>
+
+      <p class="detail__price">{{ product.price | currency }}</p>
+
+      <div class="detail__actions">
+        <label class="detail__quantity">
+          Quantity
+          <input
+            type="number"
+            min="1"
+            [value]="quantity"
+            (input)="onQuantityChange($event)" />
+        </label>
+
+        <button type="button" class="detail__button" (click)="addToCart()">
+          Add to cart
+        </button>
+      </div>
+    </div>
+  </article>
+</section>

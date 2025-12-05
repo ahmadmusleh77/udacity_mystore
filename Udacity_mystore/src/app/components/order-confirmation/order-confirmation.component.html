@@ -1,0 +1,16 @@
+<section class="confirmation">
+  <div class="confirmation__card">
+    <h1 class="confirmation__title">Thank you, {{ customerName }}!</h1>
+    <p class="confirmation__message">
+      Your order has been placed successfully.
+    </p>
+
+    <p class="confirmation__total" *ngIf="total">
+      Order total: <strong>{{ total | currency }}</strong>
+    </p>
+
+    <a routerLink="/" class="confirmation__link">
+      Back to products
+    </a>
+  </div>
+</section>

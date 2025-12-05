@@ -1,0 +1,17 @@
+<header class="navbar">
+  <div class="navbar__inner">
+    <a routerLink="/" class="navbar__brand">
+      <span class="navbar__logo">MyStore</span>
+    </a>
+
+    <nav class="navbar__links">
+      <a routerLink="/" routerLinkActive="is-active" [routerLinkActiveOptions]="{ exact: true }">
+        Products
+      </a>
+
+      <a routerLink="/cart" routerLinkActive="is-active" class="navbar__cart-link">
+        Cart <span class="navbar__cart-badge">{{ cartItemsCount }}</span>
+      </a>
+    </nav>
+  </div>
+</header>

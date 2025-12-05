@@ -1,0 +1,48 @@
+<section class="cart">
+  <h1 class="cart__title">Your cart</h1>
+
+  <ng-container *ngIf="(items$ | async) as items">
+    <p *ngIf="!items.length" class="cart__hint">
+      Your cart is empty. Browse the <a routerLink="/">products</a> to add something.
+    </p>
+
+    <div *ngIf="items.length" class="cart__layout">
+      <ul class="cart__items">
+        <li *ngFor="let item of items; trackBy: trackByProductId" class="cart-item">
+          <div class="cart-item__info">
+            <h2 class="cart-item__name">{{ item.product.name }}</h2>
+            <p class="cart-item__price">
+              {{ item.product.price | currency }} each
+            </p>
+          </div>
+
+          <div class="cart-item__controls">
+            <button type="button" (click)="decrease(item)">-</button>
+            <span class="cart-item__quantity">{{ item.quantity }}</span>
+            <button type="button" (click)="increase(item)">+</button>
+          </div>
+
+          <div class="cart-item__total">
+            {{ item.product.price * item.quantity | currency }}
+            <button type="button" class="cart-item__remove" (click)="remove(item)">
+              Remove
+            </button>
+          </div>
+        </li>
+      </ul>
+
+      <aside class="cart__summary">
+        <p class="cart__total-label">Total</p>
+        <p class="cart__total-value">{{ getTotal(items) | currency }}</p>
+
+        <a routerLink="/checkout" class="cart__checkout-btn">
+          Proceed to checkout
+        </a>
+
+        <button type="button" class="cart__clear-btn" (click)="clear()">
+          Clear cart
+        </button>
+      </aside>
+    </div>
+  </ng-container>
+</section>

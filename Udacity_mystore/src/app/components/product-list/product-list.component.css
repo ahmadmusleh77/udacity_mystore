@@ -1,0 +1,22 @@
+.products__title {
+  font-size: 1.6rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+  color: #111827;
+}
+
+.products__hint,
+.products__error {
+  margin: 0.75rem 0 1rem;
+  font-size: 0.95rem;
+}
+
+.products__error {
+  color: #b91c1c;
+}
+
+.products__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.25rem;
+}

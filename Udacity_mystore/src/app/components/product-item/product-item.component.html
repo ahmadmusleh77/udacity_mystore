@@ -1,0 +1,27 @@
+<article class="product">
+  <a class="product__image-wrapper" [routerLink]="['/products', product.id]">
+    <img
+      class="product__image"
+      [src]="product.image"
+      [alt]="product.name" />
+  </a>
+
+  <div class="product__body">
+    <h2 class="product__name">
+      <a [routerLink]="['/products', product.id]">
+        {{ product.name }}
+      </a>
+    </h2>
+
+    <p class="product__description">
+      {{ product.description }}
+    </p>
+
+    <div class="product__footer">
+      <span class="product__price">{{ product.price | currency }}</span>
+      <button type="button" class="product__button" (click)="onAddToCart()">
+        Add to cart
+      </button>
+    </div>
+  </div>
+</article>
